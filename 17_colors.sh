@@ -38,7 +38,7 @@ do
         dnf install ${package} -y
         validation $? "nginx installation" &>> $log_file
     else
-        echo -e "Package is already ${G}installed${N}...." | tee -a $log_file
+        echo -e "Package is already ${G}installed${N}....${Y}wait${N}" | tee -a $log_file
     fi
 done
 
