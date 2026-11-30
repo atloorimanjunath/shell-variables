@@ -1,5 +1,7 @@
 #!/bin/bash
 
+#!/bin/bash
+
 userId=$(id -u)
 log_floder="/var/log/shell-variables"
 log_file="${log_floder}/${0}.log"
@@ -34,11 +36,11 @@ for package in $@
 do 
     dnf list installed ${package}  &>> $log_file
     if [ $? -ne 0 ]; then
-        echo -e "Installing is procedding.....${Y}wait${N}"
+        echo -e "Installing is ${Y}procedding${N}....."
         dnf install ${package} -y
         validation $? "nginx installation" &>> $log_file
     else
-        echo -e "Package is already ${G}installed${N}....${Y}wait${N}" | tee -a $log_file
+        echo -e "Package is already ${G}installed${N}...." | tee -a $log_file
     fi
 done
 
