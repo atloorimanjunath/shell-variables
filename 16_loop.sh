@@ -20,7 +20,7 @@ validation(){
         echo "${2} not successfull....." | tee -a $log_file
         exit 1
     else
-        echo "${2} successfull..." | tee -a $log_file
+        echo "${2} successfull...." | tee -a $log_file
     fi
 }
 
