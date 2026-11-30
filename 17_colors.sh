@@ -28,7 +28,7 @@ validation(){
         echo -e "${2} not ${R}successfull${N}....." | tee -a $log_file
         exit 1
     else
-        echo -e "${2} ${G}successfull${N}..." | tee -a $log_file
+        echo -e "${2} ${G}successfull${N}...." | tee -a $log_file
     fi
 }
 
