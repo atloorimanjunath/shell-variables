@@ -1,4 +1,5 @@
 #!/bin/bash
-echo 1
-echo 2
-echo 3
+for num in 1 2 3
+do
+echo $num
+done
