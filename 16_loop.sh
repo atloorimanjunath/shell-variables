@@ -1,0 +1,37 @@
+log_floder="/var/log/shell-variables"
+log_file="${log_floder}/${0}.log"
+
+userId=$(id -u)
+
+if [ $userId -eq 0 ]; then
+    echo "You are sudo user" 
+else
+    echo "Please take sudo access,After you run this commands" 
+    exit 1
+fi 
+
+mkdir -p $log_floder
+
+echo "Script Starting time: $(date +"%Y-%m-%d %H:%M:%S")" &>> $log_file
+
+
+validation(){
+    if [ ${1} -ne 0 ]; then
+        echo "${2} not successfull....." | tee -a $log_file
+        exit 1
+    else
+        echo "${2} successfull..." | tee -a $log_file
+    fi
+}
+
+for package in $@
+do 
+    dnf list installed ${package} |tee -a $log_file
+    if [ $? -ne 0 ]:
+        dnf install ${package} -y
+        validation $? "nginx installation" &>> $log_file
+    else
+        echo "Package is already installed...." &>> $log_file
+done
+
+echo "Script Ending time: $(date +"%Y-%m-%d %H:%M:%S")" &>> $log_file
