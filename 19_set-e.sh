@@ -16,7 +16,7 @@ fi
 mkdir -p $log_floder
 
 echo "Script Starting time: $(date +"%Y-%m-%d %H:%M:%S")" &>> $log_file
-
+ trap 'echo "Error at $LINENO, Command: $BASH_COMMAND"' ERR
 
 for package in $@
 do 
