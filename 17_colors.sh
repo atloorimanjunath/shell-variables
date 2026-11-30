@@ -34,7 +34,7 @@ for package in $@
 do 
     dnf list installed ${package}  &>> $log_file
     if [ $? -ne 0 ]; then
-        echo -e "Installing is ${Y}procedding${N}....."
+        echo -e "Installing is procedding.....${Y}wait${N}"
         dnf install ${package} -y
         validation $? "nginx installation" &>> $log_file
     else
