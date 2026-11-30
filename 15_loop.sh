@@ -14,6 +14,13 @@ mkdir -p $log_floder
 
 echo "Script Starting time: $(date +"%Y-%m-%d %H:%M:%S")" &>> $log_file
 
+for package in $@
+do 
+if [ $? -ne 0 ]; then
+    dnf install ${package} -y
+    validation $? "nginx installation" &>> $log_file
+done
+
 validation(){
     if [ ${1} -ne 0 ]; then
         echo "${2} not successfull....." | tee -a $log_file
@@ -23,12 +30,6 @@ validation(){
     fi
 }
 
-for package in $@
-do 
-if [ $? -ne 0 ]; then
-dnf install ${package} -y
-validation $? "nginx installation" &>> $log_file
-done
 
 
 echo "Script Ending time: $(date +"%Y-%m-%d %H:%M:%S")" &>> $log_file
