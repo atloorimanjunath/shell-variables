@@ -5,6 +5,7 @@ log_file="${log_floder}/${0}.log"
 
 userId=$(id -u)
 set -e
+trap 'echo "Error at $LINENO", command: "$BASH_COMMAND"' ERR
 
 if [ $userId -eq 0 ]; then
     echo "You are sudo user" 
@@ -16,7 +17,6 @@ fi
 mkdir -p $log_floder
 
 echo "Script Starting time: $(date +"%Y-%m-%d %H:%M:%S")" &>> $log_file
- trap 'echo "Error at $LINENO, Command: $BASH_COMMAND"' ERR
 
 for package in $@
 do 
