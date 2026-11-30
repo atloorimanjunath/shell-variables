@@ -22,10 +22,10 @@ echo "Script Starting time: $(date +"%Y-%m-%d %H:%M:%S")" &>> $log_file
 
 validation(){
     if [ ${1} -ne 0 ]; then
-        echo -e "${2} not ${R}successfull....." | tee -a $log_file
+        echo -e "${2} not ${R}successfull${N}....." | tee -a $log_file
         exit 1
     else
-        echo -e "${2} ${G}successfull..." | tee -a $log_file
+        echo -e "${2} ${G}successfull${N}..." | tee -a $log_file
     fi
 }
 
@@ -33,11 +33,11 @@ for package in $@
 do 
     dnf list installed ${package}  &>> $log_file
     if [ $? -ne 0 ]; then
-        echo -e "Installing is ${Y}procedding....."
+        echo -e "Installing is ${Y}procedding${N}....."
         dnf install ${package} -y
         validation $? "nginx installation" &>> $log_file
     else
-        echo -e "Package is already ${G}installed...." | tee -a $log_file
+        echo -e "Package is already ${G}installed${N}...." | tee -a $log_file
     fi
 done
 
