@@ -26,10 +26,8 @@ validation(){
 
 for package in $@
 do 
-    if [ $? -ne 0 ]; then
-        dnf install ${package} -y
-        validation $? "nginx installation" &>> $log_file
-    fi
+    dnf install ${package} -y
+    validation $? "nginx installation" &>> $log_file
 done
 
 echo "Script Ending time: $(date +"%Y-%m-%d %H:%M:%S")" &>> $log_file
