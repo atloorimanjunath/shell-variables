@@ -26,7 +26,7 @@ validation(){
 
 for package in $@
 do 
-    dnf list installed ${package} |tee -a $log_file
+dnf list installed ${package} |tee -a $log_file
     if [ $? -ne 0 ]:
         dnf install ${package} -y
         validation $? "nginx installation" &>> $log_file
