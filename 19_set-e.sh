@@ -21,7 +21,7 @@ echo "Script Starting time: $(date +"%Y-%m-%d %H:%M:%S")" &>> $log_file
 
 for package in $@
 do 
-    dnf list installed ${package} &>> $log_file
+    dnf list installed $package &>> $log_file
     if [ $? -ne 0 ]; then
         echo "Installing is procedding....."
         dnf install ${package} -y
