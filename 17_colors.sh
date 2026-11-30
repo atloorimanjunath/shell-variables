@@ -38,9 +38,9 @@ do
     if [ $? -ne 0 ]; then
         echo -e "Installing is ${Y}procedding${N}....."
         dnf install ${package} -y
-        validation $? "nginx installation" &>> $log_file
+        validation $? "${package} installation" &>> $log_file
     else
-        echo -e "Package is already ${G}installed${N}...." | tee -a $log_file
+        echo -e "${package} is already ${G}installed${N}...." | tee -a $log_file
     fi
 done
 
