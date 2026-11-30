@@ -1,3 +1,6 @@
+#!/bin/bash
+
+userId=$(id -u)
 log_floder="/var/log/shell-variables"
 log_file="${log_floder}/${0}.log"
 
@@ -5,8 +8,6 @@ R="\e[31m"
 Y="\e[33m"
 G="\e[32m"
 N="\e[0m"
-
-userId=$(id -u)
 
 if [ $userId -eq 0 ]; then
     echo "You are sudo user" 
