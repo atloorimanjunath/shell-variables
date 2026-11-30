@@ -33,11 +33,11 @@ for package in $@
 do 
     dnf list installed ${package}  &>> $log_file
     if [ $? -ne 0 ]; then
-        echo "Installing is procedding....."
+        echo -e "Installing is ${Y}procedding....."
         dnf install ${package} -y
         validation $? "nginx installation" &>> $log_file
     else
-        echo "Package is already installed...." | tee -a $log_file
+        echo -e "Package is already ${G}installed...." | tee -a $log_file
     fi
 done
 
