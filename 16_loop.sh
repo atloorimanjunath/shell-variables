@@ -32,6 +32,7 @@ do
         validation $? "nginx installation" &>> $log_file
     else
         echo "Package is already installed...." &>> $log_file
+    fi
 done
 
 echo "Script Ending time: $(date +"%Y-%m-%d %H:%M:%S")" &>> $log_file
