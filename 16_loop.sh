@@ -32,7 +32,7 @@ do
         dnf install ${package} -y
         validation $? "nginx installation" &>> $log_file
     else
-        echo "Package is already installed...." &>> $log_file
+        echo "Package is already installed...." | tee -a $log_file
     fi
 done
 
