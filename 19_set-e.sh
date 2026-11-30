@@ -25,7 +25,7 @@ do
         echo "Installing is procedding....."
         dnf install ${package} -y
     else
-        echo "Package is already installed...." | tee -a $log_file
+        echo "${package} is already installed...." | tee -a $log_file
     fi
 done
 
