@@ -19,6 +19,7 @@ do
 if [ $? -ne 0 ]; then
     dnf install ${package} -y
     validation $? "nginx installation" &>> $log_file
+fi
 done
 
 validation(){
